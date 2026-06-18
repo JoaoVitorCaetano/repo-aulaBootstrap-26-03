@@ -1,65 +1,97 @@
-# [Start Bootstrap - SB Admin 2](https://startbootstrap.com/theme/sb-admin-2/)
+# 🏥 Clínica CEUB Saúde - Sistema de Gestão de Clínica Médica
 
-[SB Admin 2](https://startbootstrap.com/theme/sb-admin-2/) is an open source admin dashboard theme for [Bootstrap](https://getbootstrap.com/) created by [Start Bootstrap](https://startbootstrap.com/).
+Este é um sistema moderno e responsivo de administração de clínica médica desenvolvido em **React** com **Vite**. O painel de controle foi projetado para auxiliar atendentes e administradores a gerenciar prontuários de pacientes e agendamentos de consultas com alta performance.
 
-For the legacy Bootstrap 3 version of this theme, you can view the [last stable release](https://github.com/StartBootstrap/startbootstrap-sb-admin-2/releases/tag/v3.3.7%2B1) of SB Admin 2 for Bootstrap 3.
+A aplicação conta com uma infraestrutura de **banco de dados local assíncrono (IndexedDB)** rodando nativamente no navegador, eliminando qualquer necessidade de configurar ou rodar servidores de banco de dados físicos ou APIs complexas (como Spring Boot) no ambiente de testes local.
 
-## Preview
+---
 
-[![SB Admin 2 Preview](https://assets.startbootstrap.com/img/screenshots/themes/sb-admin-2.png)](https://startbootstrap.github.io/startbootstrap-sb-admin-2/)
+## 🚀 Principais Funcionalidades
 
-**[Launch Live Preview](https://startbootstrap.github.io/startbootstrap-sb-admin-2/)**
+1. **🔑 Login Simulado:**
+   * Controle de sessão simples gravado em `sessionStorage` para simular o acesso restrito da equipe da clínica.
 
-## Status
+2. **📊 Painel Geral (Dashboard):**
+   * Indicadores dinâmicos de atendimento (Pacientes Cadastrados, Consultas Agendadas, Realizadas e Canceladas).
+   * Grade de atendimento diário exibindo as próximas consultas em tempo real.
+   * Acesso simplificado a atalhos rápidos de cadastro e agendamento.
 
-[![GitHub license](https://img.shields.io/badge/license-MIT-blue.svg)](https://raw.githubusercontent.com/StartBootstrap/startbootstrap-sb-admin-2/master/LICENSE)
-[![npm version](https://img.shields.io/npm/v/startbootstrap-sb-admin-2.svg)](https://www.npmjs.com/package/startbootstrap-sb-admin-2)
-[![Build Status](https://travis-ci.org/StartBootstrap/startbootstrap-sb-admin-2.svg?branch=master)](https://travis-ci.org/StartBootstrap/startbootstrap-sb-admin-2)
-[![dependencies Status](https://david-dm.org/StartBootstrap/startbootstrap-sb-admin-2/status.svg)](https://david-dm.org/StartBootstrap/startbootstrap-sb-admin-2)
-[![devDependencies Status](https://david-dm.org/StartBootstrap/startbootstrap-sb-admin-2/dev-status.svg)](https://david-dm.org/StartBootstrap/startbootstrap-sb-admin-2?type=dev)
+3. **👤 CRUD de Pacientes:**
+   * **Cadastro:** Validação robusta de duplicidade (impede o cadastro de e-mails ou CPFs já existentes).
+   * **Listagem:** Tabela com busca reativa instantânea (filtra por nome ou CPF à medida que o usuário digita).
+   * **Edição:** Alteração de dados cadastrais via modal interativo.
+   * **Exclusão:** Limpeza segura de registros com **exclusão em cascata** (remove automaticamente todas as consultas futuras do paciente para manter a consistência).
 
-## Download and Installation
+4. **📅 CRUD de Consultas (Agendamentos):**
+   * **Agendamento:** Assistente intuitivo com preenchimento dinâmico de médicos ativos e lista de pacientes.
+   * **Agenda & Histórico:** Controle total de prontuários com status coloridos parametrizados (*Agendada*, *Realizada* e *Cancelada*).
+   * **Reagendamento:** Ajuste rápido de data, hora e observações clínicas via modal.
+   * **Cancelamento:** Ação de um clique com validação para consultas já finalizadas.
 
-To begin using this template, choose one of the following options to get started:
+---
 
-* [Download the latest release on Start Bootstrap](https://startbootstrap.com/theme/sb-admin-2/)
-* Install via npm: `npm i startbootstrap-sb-admin-2`
-* Clone the repo: `git clone https://github.com/StartBootstrap/startbootstrap-sb-admin-2.git`
-* [Fork, Clone, or Download on GitHub](https://github.com/StartBootstrap/startbootstrap-sb-admin-2)
+## 🛠️ Tecnologias Utilizadas
 
-## Usage
+* **React (Single Page Application)** - Estruturação de componentes e gerenciamento de estado.
+* **Vite** - Ferramenta de build ultra-rápida e empacotamento.
+* **IndexedDB API** - Banco de dados relacional/objeto transacional embutido no navegador para persistência durável dos dados.
+* **Bootstrap 4 & FontAwesome** - Estilização baseada no consagrado template profissional *SB Admin 2*.
 
-After installation, run `npm install` and then run `npm start` which will open up a preview of the template in your default browser, watch for changes to core template files, and live reload the browser when changes are saved. You can view the `gulpfile.js` to see which tasks are included with the dev environment.
+---
 
-### Gulp Tasks
+## 📁 Estrutura de Pastas Simplificada
 
-* `gulp` the default task that builds everything
-* `gulp watch` browserSync opens the project in your default browser and live reloads when changes are made
-* `gulp css` compiles SCSS files into CSS and minifies the compiled CSS
-* `gulp js` minifies the themes JS file
-* `gulp vendor` copies dependencies from node_modules to the vendor directory
+```text
+├── public/
+│   ├── css/          # Estilos CSS compilados do SB Admin 2
+│   ├── img/          # Logotipos (símbolo reduzido CEUB) e ilustrações
+│   └── vendor/       # Bibliotecas de terceiros (FontAwesome, Bootstrap, jQuery)
+├── src/
+│   ├── assets/       # Imagens e mídias internas do React
+│   ├── App.css       # Overrides de estilo customizados
+│   ├── App.jsx       # Interface principal, telas e modais
+│   ├── db.js         # Wrapper e lógica de transações do IndexedDB (Banco Local)
+│   ├── index.css     # Estilos globais e reset
+│   └── main.jsx      # Inicialização do React
+├── index.html        # Ponto de entrada HTML com os cabeçalhos de estilos do template
+├── package.json      # Dependências e scripts do NPM
+└── vite.config.js    # Configurações do Vite
+```
 
-You must have npm installed globally in order to use this build environment. This theme was built using node v11.6.0 and the Gulp CLI v2.0.1. If Gulp is not running properly after running `npm install`, you may need to update node and/or the Gulp CLI locally.
+---
 
-## Bugs and Issues
+## 💾 Persistência de Dados (IndexedDB)
 
-Have a bug or an issue with this template? [Open a new issue](https://github.com/StartBootstrap/startbootstrap-sb-admin-2/issues) here on GitHub or leave a comment on the [template overview page at Start Bootstrap](https://startbootstrap.com/theme/sb-admin-2/).
+Os dados são armazenados na **IndexedDB** do navegador sob o nome de `ClinicaMedicaDB`. 
 
-## About
+No primeiro carregamento da aplicação, o banco detecta que as tabelas estão vazias e faz uma carga inicial automática (**Seed Data**) contendo:
+* **3 Pacientes de Teste** (Ana Silva, Bruno Santos, Carlos Lima)
+* **3 Médicos** (Dr. Roberto Castro - Clínico, Dra. Heloísa Ramos - Pediatra, Dr. Marcos Souza - Cardiologista)
+* **4 Consultas de Histórico**
 
-Start Bootstrap is an open source library of free Bootstrap templates and themes. All of the free templates and themes on Start Bootstrap are released under the MIT license, which means you can use them for any purpose, even for commercial projects.
+Toda e qualquer alteração posterior fica salva na máquina de forma durável. Você pode recarregar a página ou fechar o navegador que os dados continuarão lá.
 
-* <https://startbootstrap.com>
-* <https://twitter.com/SBootstrap>
+---
 
-Start Bootstrap was created by and is maintained by **[David Miller](https://davidmiller.io/)**.
+## ⚙️ Instalação e Execução
 
-* <https://davidmiller.io>
-* <https://twitter.com/davidmillerhere>
-* <https://github.com/davidtmiller>
+### Pré-requisitos
+Certifique-se de ter o [Node.js](https://nodejs.org/) instalado em sua máquina.
 
-Start Bootstrap is based on the [Bootstrap](https://getbootstrap.com/) framework created by [Mark Otto](https://twitter.com/mdo) and [Jacob Thorton](https://twitter.com/fat).
+### Passos para rodar
+1. Navegue até a pasta do repositório:
+   ```bash
+   cd c:\Users\joaov\Documents\Repositorios\repo-aulaBootstrap
+   ```
+2. Instale as dependências do projeto:
+   ```bash
+   npm install
+   ```
+3. Inicie o servidor de desenvolvimento local:
+   ```bash
+   npm run dev
+   ```
+4. Acesse o endereço informado no seu console (por padrão `http://localhost:5173`).
 
-## Copyright and License
-
-Copyright 2013-2021 Start Bootstrap LLC. Code released under the [MIT](https://github.com/StartBootstrap/startbootstrap-resume/blob/master/LICENSE) license.
+### Login de Acesso
+Use qualquer e-mail e senha para acessar (exemplo de e-mail mockado: `admin@clinica.com` / senha: `qualquer_senha`).

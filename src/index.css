@@ -1,0 +1,21 @@
+/* Custom overrides for the React app */
+
+body {
+  margin: 0;
+  font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Fix modal transitions when modal-backdrop is active in pure React */
+.modal-backdrop.show {
+  opacity: 0.5;
+}
+
+/* Custom pointer cursor helper */
+.cursor-pointer {
+  cursor: pointer;
+}
+
+/* Card custom spacing */
+.card-body select.custom-select {
+  height: calc(1.5em + .75rem + 2px);
+}

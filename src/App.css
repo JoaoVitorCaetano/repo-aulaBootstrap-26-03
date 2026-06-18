@@ -1,0 +1,15 @@
+/* Custom styles for React App */
+
+.show-hover {
+  display: none;
+}
+
+.dropdown:hover .show-hover {
+  display: block;
+}
+
+/* Custom CSS to handle dropdown triggers on hover for Topbar */
+.nav-item.dropdown:hover .dropdown-menu {
+  display: block;
+  margin-top: 0; 
+}
